@@ -352,6 +352,13 @@ export class ApiClient {
     );
   }
 
+  /** GET /api/fight/:id → Fight & { favoritedBy } (repetición de un combate) */
+  async getFight(id: string): Promise<Record<string, unknown>> {
+    return this.request<Record<string, unknown>>(
+      `/api/fight/${encodeURIComponent(id)}`,
+    );
+  }
+
   // ── Endpoints: escrituras (§8 pasos 7-10) ─────────────────────────────────
 
   /** PATCH /api/brute/:name/level-up → Brute */
