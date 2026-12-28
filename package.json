@@ -1,6 +1,8 @@
 {
   "name": "bruto-api",
   "version": "1.0.0",
+  "private": true,
+  "description": "API-first bot para My Brute (EternalTwin): cliente directo de las APIs bruto/eternaltwin (src/api-client.ts) + panel web con Playwright y TypeScript.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -8,14 +10,32 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "npm run build && node --test tests/*.test.mjs"
+    "start": "node dist/index.js",
+    "daily": "tsx src/index.ts",
+    "dry-run": "tsx src/index.ts --dry-run",
+    "login": "tsx src/index.ts --headed --dry-run",
+    "scheduled": "node scripts/run-scheduled.mjs",
+    "web": "node dist/web/server.js",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "test:e2e": "npm run build && node --test tests/e2e/*.e2e.mjs",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
-    "node-fetch": "^3.3.2"
+    "dotenv": "^18.0.10",
+    "playwright": "^1.66.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@types/node": "^26.6.12",
-    "ts-node": "^10.9.2",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
     "typescript": "^7.1.2"
   }
 }

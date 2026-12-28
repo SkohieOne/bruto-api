@@ -1,0 +1,11 @@
+[Unit]
+Description=Ejecuta My Brute Bot cada dia despues de medianoche UTC
+
+[Timer]
+# El jitter aleatorio lo aplica `npm run scheduled` (SCHEDULE_JITTER_MAX_SECONDS).
+OnCalendar=*-*-* 00:20:00 UTC
+Persistent=true
+Unit=mybrute-bot.service
+
+[Install]
+WantedBy=timers.target

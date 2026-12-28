@@ -1,0 +1,36 @@
+{
+  "choices": [
+    {
+      "id": "11111111-1111-4111-8111-111111111111",
+      "bruteId": "22222222-2222-4222-8222-222222222222",
+      "path": ["LEFT"],
+      "type": "stats",
+      "stat1": "agility",
+      "stat1Value": 2,
+      "stat2": null,
+      "stat2Value": null,
+      "weapon": null,
+      "skill": null,
+      "pet": null,
+      "originalSkill": null,
+      "originalWeapon": null,
+      "originalPet": null
+    },
+    {
+      "id": "33333333-3333-4333-8333-333333333333",
+      "bruteId": "22222222-2222-4222-8222-222222222222",
+      "path": ["RIGHT"],
+      "type": "weapon",
+      "stat1": null,
+      "stat1Value": null,
+      "stat2": null,
+      "stat2Value": null,
+      "weapon": "knife",
+      "skill": null,
+      "pet": null,
+      "originalSkill": null,
+      "originalWeapon": null,
+      "originalPet": null
+    }
+  ]
+}

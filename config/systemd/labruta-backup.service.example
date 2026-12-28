@@ -1,0 +1,10 @@
+[Unit]
+Description=La Bruta - copia de seguridad de datos (state.json, accounts.json, schedule.json, jobs.json, audit.jsonl)
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/builder/mybrute-bot
+Environment=PATH=/home/builder/.local/opt/node/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/home/builder/.local/opt/node/bin/node /home/builder/mybrute-bot/scripts/backup.mjs --dir /home/builder/mybrute-bot/backups --data /home/builder/mybrute-bot/data --keep 14
+Nice=10

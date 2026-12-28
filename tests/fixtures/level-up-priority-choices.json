@@ -1,0 +1,36 @@
+{
+  "choices": [
+    {
+      "id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+      "bruteId": "22222222-2222-4222-8222-222222222222",
+      "path": ["LEFT"],
+      "type": "stats",
+      "stat1": "strength",
+      "stat1Value": 3,
+      "stat2": null,
+      "stat2Value": null,
+      "weapon": null,
+      "skill": null,
+      "pet": null,
+      "originalSkill": null,
+      "originalWeapon": null,
+      "originalPet": null
+    },
+    {
+      "id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+      "bruteId": "22222222-2222-4222-8222-222222222222",
+      "path": ["RIGHT"],
+      "type": "pet",
+      "stat1": null,
+      "stat1Value": null,
+      "stat2": null,
+      "stat2Value": null,
+      "weapon": null,
+      "skill": null,
+      "pet": "bear",
+      "originalSkill": null,
+      "originalWeapon": null,
+      "originalPet": null
+    }
+  ]
+}

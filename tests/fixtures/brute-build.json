@@ -1,0 +1,10 @@
+{
+  "level": 2,
+  "hpValue": 80,
+  "strengthValue": 2,
+  "agilityValue": 5,
+  "speedValue": 2,
+  "weapons": ["sai"],
+  "skills": ["treat"],
+  "pets": []
+}

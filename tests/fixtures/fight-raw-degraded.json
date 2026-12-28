@@ -1,0 +1,11 @@
+{
+  "id": "anon-fight-degraded",
+  "date": "2026-12-20T18:45:00.000Z",
+  "brute1Id": "anon-brute-1",
+  "brute2Id": "anon-brute-2",
+  "winnerId": "anon-brute-2",
+  "loserId": "anon-brute-1",
+  "winner": "RivalAnon",
+  "loser": "BrutoAnon",
+  "fighters": "[{\"id\":0,\"team\":\"L\",\"name\":\"BrutoAnon\",\"type\":\"brute\",\"level\":4,\"maxHp\":120,\"hp\":120},{\"id\":1,\"team\":\"R\",\"name\":\"RivalAnon\",\"type\":\"brute\",\"level\":3,\"maxHp\":110,\"hp\":110}]"
+}

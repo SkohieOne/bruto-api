@@ -1,0 +1,17 @@
+[Unit]
+Description=My Brute Bot - ejecucion diaria (con jitter y lockfile interno)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=builder
+WorkingDirectory=/home/builder/mybrute-bot
+Environment=PATH=/home/builder/.local/opt/node/bin:/usr/local/bin:/usr/bin:/bin
+# SCHEDULE_JITTER_MAX_SECONDS se lee de .env o del entorno (por defecto 300 s).
+# El lockfile interno del bot (LOCK_FILE) evita solapes; flock es una barrera extra.
+ExecStart=/usr/bin/flock -n /tmp/mybrute-bot.service.lock /usr/bin/env npm run scheduled
+TimeoutStartSec=1200
+
+[Install]
+WantedBy=default.target

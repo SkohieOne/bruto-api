@@ -1,0 +1,14 @@
+{
+  "id": "anon-fight-0001",
+  "date": "2026-12-20T18:42:11.000Z",
+  "brute1Id": "anon-brute-1",
+  "brute2Id": "anon-brute-2",
+  "winnerId": "anon-brute-1",
+  "loserId": "anon-brute-2",
+  "winner": "BrutoAnon",
+  "loser": "RivalAnon",
+  "steps": "[{\"a\":2,\"f\":0},{\"a\":2,\"f\":1},{\"a\":15,\"f\":0},{\"a\":18,\"f\":0,\"w\":\"0\"},{\"a\":9,\"f\":0,\"t\":1,\"d\":12,\"w\":\"0\",\"c\":0},{\"a\":19,\"f\":1,\"t\":0,\"w\":\"1\"},{\"a\":9,\"f\":1,\"t\":0,\"d\":9,\"w\":\"1\",\"c\":1},{\"a\":6,\"f\":1,\"h\":5},{\"a\":9,\"f\":0,\"t\":1,\"d\":30,\"w\":\"0\",\"c\":1},{\"a\":24,\"f\":1},{\"a\":26,\"w\":0}]",
+  "fighters": "[{\"id\":0,\"index\":0,\"team\":\"L\",\"name\":\"BrutoAnon\",\"type\":\"brute\",\"level\":4,\"maxHp\":120,\"hp\":120,\"weapons\":[\"0\"],\"skills\":[\"1\"]},{\"id\":1,\"index\":1,\"team\":\"R\",\"name\":\"RivalAnon\",\"type\":\"brute\",\"level\":3,\"maxHp\":110,\"hp\":110,\"weapons\":[\"1\"],\"skills\":[]}]",
+  "modifiers": [],
+  "background": "plaine"
+}

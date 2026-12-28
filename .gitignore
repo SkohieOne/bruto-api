@@ -1,2 +1,27 @@
+# Dependencias y compilación
 node_modules/
 dist/
+*.tsbuildinfo
+
+# Secretos y configuración local
+.env
+.env.*
+!.env.example
+
+# Datos locales: perfil del navegador (sesión), estado y locks
+data/*
+!data/.gitkeep
+
+# Logs
+logs/
+*.log
+*.log.*
+
+# Copias de seguridad, certificados y perfiles locales
+backups/
+certs/
+profile/
+
+# Artefactos de pruebas
+test-results/
+playwright-report/

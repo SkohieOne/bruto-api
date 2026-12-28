@@ -1,0 +1,19 @@
+# Ejemplo de cron para ejecución diaria (Linux / VM).
+# - El reset de combates de My Brute es a medianoche UTC.
+# - Programar después de las 00:00 UTC (aquí 00:20 UTC) para tener los combates nuevos.
+# - `npm run scheduled` (scripts/run-scheduled.mjs) añade un retardo aleatorio (jitter)
+#   de 0 a SCHEDULE_JITTER_MAX_SECONDS (por defecto 300 s) antes de lanzar dist/index.js.
+# - El lockfile interno del bot (LOCK_FILE, por defecto data/bot.lock) evita solapes;
+#   flock es una segunda barrera opcional a nivel de cron.
+# - Ajusta PATH al binario de Node/npm de tu instalación y ejecuta `npm run build` antes.
+# - cwd debe ser la carpeta del proyecto (donde están .env, dist/, scripts/ y data/).
+#
+# Editar con: crontab -e
+
+CRON_TZ=UTC
+20 0 * * * cd /home/builder/mybrute-bot && PATH=/home/builder/.local/opt/node/bin:/usr/local/bin:/usr/bin:/bin flock -n /tmp/mybrute-bot.cron.lock npm run scheduled >> logs/cron.log 2>&1
+
+# Ejemplo alternativo: dos pasadas por si la primera falla por red (el estado y el
+# servidor evitan repetir combates/inscripciones ya hechos).
+# 20 0 * * *  ... (primera)
+# 50 0 * * *  ... (segunda)

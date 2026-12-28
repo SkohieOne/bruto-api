@@ -1,0 +1,19 @@
+[Unit]
+Description=La Bruta - Panel web de gestion y monitorizacion
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=builder
+Group=builder
+WorkingDirectory=/home/builder/mybrute-bot
+Environment=PATH=/home/builder/.local/opt/node/bin:/usr/local/bin:/usr/bin:/bin
+Environment=NODE_ENV=production
+ExecStart=/home/builder/.local/opt/node/bin/node /home/builder/mybrute-bot/dist/web/server.js
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=10
+
+[Install]
+WantedBy=multi-user.target

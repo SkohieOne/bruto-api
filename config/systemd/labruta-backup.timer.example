@@ -1,0 +1,11 @@
+[Unit]
+Description=La Bruta - backup diario de datos del panel y del bot
+
+[Timer]
+# Todos los días a las 03:15 UTC (fuera de la ventana habitual de combates).
+OnCalendar=*-*-* 03:15:00 UTC
+Persistent=true
+Unit=labruta-backup.service
+
+[Install]
+WantedBy=timers.target

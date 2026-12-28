@@ -1,0 +1,29 @@
+[Unit]
+Description=La Bruta (rama deepseek) - panel web en Podman (127.0.0.1:3100)
+Wants=network-online.target
+After=network-online.target
+
+[Container]
+ContainerName=labruta-deepseek
+Image=localhost/labruta-deepseek:deepseek
+Pull=never
+Environment=NODE_ENV=production
+EnvironmentFile=/home/builder/elbruto-deepseek/.env
+PublishPort=127.0.0.1:3100:3100
+Volume=/home/builder/elbruto-deepseek/data:/app/data
+Volume=/home/builder/elbruto-deepseek/logs:/app/logs
+Volume=/home/builder/elbruto-deepseek/backups:/app/backups
+Volume=/home/builder/elbruto-deepseek/certs:/app/certs
+ShmSize=1g
+HealthCmd=node -e "fetch('http://127.0.0.1:3100/api/health').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+HealthInterval=30s
+HealthTimeout=5s
+HealthStartPeriod=20s
+HealthRetries=3
+
+[Service]
+Restart=on-failure
+TimeoutStartSec=300
+
+[Install]
+WantedBy=default.target
