@@ -140,6 +140,42 @@ export interface AuthenticateResponse {
   [key: string]: unknown;
 }
 
+export interface BruteCreateRequest {
+  name: string;
+  user: string;
+  gender: string;
+  body: string;
+  colors: string;
+  master: string | null;
+  eventId: string | null;
+}
+
+export interface BruteCreateResponse {
+  brute: Record<string, unknown>;
+  goldLost: number;
+  newLimit: number;
+}
+
+export interface FightsLeftResponse {
+  fightsLeft: number;
+}
+
+export interface LevelUpChoicesResponse {
+  choices: unknown[];
+}
+
+export interface FightResponse {
+  id: string;
+  xpWon: number;
+  fightsLeft: number;
+  victories: number;
+  losses: number;
+}
+
+export interface TournamentRegisterResponse {
+  success: boolean;
+}
+
 export class ApiClient {
   private siteOrigin: string;
   private csrfToken: string | null = null;
@@ -271,8 +307,78 @@ export class ApiClient {
     return this.visitorId;
   }
 
-  /** Getter para el CSRF token activo */
-  getCsrf(): string | null {
-    return this.csrfToken;
+
+  // ── Endpoints: GET de solo lectura (§8 pasos 1-6) ─────────────────────────
+
+  /** GET /api/brute/:name/for-hook → brute completa con master/clan/user/tournaments */
+  async getBruteForHook(name: string): Promise<Record<string, unknown>> {
+    return this.request<Record<string, unknown>>(
+      `/api/brute/${encodeURIComponent(name)}/for-hook`,
+    );
+  }
+
+  /** GET /api/brute/:name/available → booleano desnudo */
+  async isNameAvailable(name: string): Promise<boolean> {
+    return this.request<boolean>(
+      `/api/brute/${encodeURIComponent(name)}/available`,
+    );
+  }
+
+  /** GET /api/brute/:name/level-up-choices → { choices } */
+  async getLevelUpChoices(name: string): Promise<LevelUpChoicesResponse> {
+    return this.request<LevelUpChoicesResponse>(
+      `/api/brute/${encodeURIComponent(name)}/level-up-choices`,
+    );
+  }
+
+  /** GET /api/brute/:name/get-opponents/:level → array de oponentes */
+  async getOpponents(name: string, level: number): Promise<unknown[]> {
+    return this.request<unknown[]>(
+      `/api/brute/${encodeURIComponent(name)}/get-opponents/${level}`,
+    );
+  }
+
+  /** GET /api/brute/:name/fights-left → { fightsLeft } */
+  async getFightsLeft(name: string): Promise<FightsLeftResponse> {
+    return this.request<FightsLeftResponse>(
+      `/api/brute/${encodeURIComponent(name)}/fights-left`,
+    );
+  }
+
+  /** GET /api/tournament/:name/history → últimos 100 torneos con place */
+  async getTournamentHistory(name: string): Promise<unknown[]> {
+    return this.request<unknown[]>(
+      `/api/tournament/${encodeURIComponent(name)}/history`,
+    );
+  }
+
+  // ── Endpoints: escrituras (§8 pasos 7-10) ─────────────────────────────────
+
+  /** PATCH /api/brute/:name/level-up → Brute */
+  async levelUp(name: string, choiceId: string): Promise<Record<string, unknown>> {
+    return this.request<Record<string, unknown>>(
+      `/api/brute/${encodeURIComponent(name)}/level-up`,
+      { choiceId },
+      'PATCH',
+    );
+  }
+
+  /** PUT /api/brute → { brute, goldLost, newLimit } */
+  async createBrute(payload: BruteCreateRequest): Promise<BruteCreateResponse> {
+    return this.request<BruteCreateResponse>('/api/brute', payload, 'PUT');
+  }
+
+  /** PATCH /api/fight → { id, xpWon, fightsLeft, victories, losses } */
+  async fight(brute1: string, brute2: string): Promise<FightResponse> {
+    return this.request<FightResponse>('/api/fight', { brute1, brute2 }, 'PATCH');
+  }
+
+  /** PATCH /api/tournament/:name/register → { success: true } */
+  async registerTournament(name: string): Promise<TournamentRegisterResponse> {
+    return this.request<TournamentRegisterResponse>(
+      `/api/tournament/${encodeURIComponent(name)}/register`,
+      undefined,
+      'PATCH',
+    );
   }
 }
