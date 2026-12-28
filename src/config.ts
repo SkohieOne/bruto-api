@@ -371,6 +371,11 @@ function formatIssues(issues: readonly { path: readonly PropertyKey[]; message: 
     .join('\n');
 }
 
+/** Subconjunto mínimo que necesita el cliente de API: el origen del sitio. */
+export interface MyBruteConfig {
+  baseUrl: string;
+}
+
 export function loadConfig(options: CliOptions = {}): AppConfig {
   // LABRUTA_ENV_FILE permite aislar tests y ejecuciones con otro archivo de entorno.
   const customEnv = process.env.LABRUTA_ENV_FILE?.trim();

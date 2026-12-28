@@ -10,13 +10,14 @@
 // página de combate una vez.
 
 import type { BrowserSession } from '../browser.js';
+import type { ApiClient } from '../api-client.js';
 import { errorMessage } from '../errors.js';
 import { waitForApiResponse } from '../http.js';
 
 export type FightCaptureResult = { ok: true; raw: unknown } | { ok: false; reason: string };
 
 export class FightPage {
-  constructor(private readonly session: BrowserSession) {}
+  constructor(private readonly session: BrowserSession, readonly client: ApiClient) {}
 
   private async attempt(brute: string, fightId: string, reload: boolean): Promise<FightCaptureResult> {
     const { page, config, logger } = this.session;

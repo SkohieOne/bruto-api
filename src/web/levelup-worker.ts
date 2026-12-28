@@ -7,6 +7,7 @@ import { BrowserSession } from '../browser.js';
 import { loadConfig } from '../config.js';
 import { BotPauseError, errorMessage } from '../errors.js';
 import { decisionAudit, scoreLevelUpChoices } from '../levelup-smart.js';
+import { buildApiClient } from '../api-client.js';
 import { Logger } from '../logger.js';
 import { CellPage } from '../pages/cell.js';
 import { LevelUpPage } from '../pages/levelup.js';
@@ -69,8 +70,9 @@ async function main(): Promise<number> {
   try {
     lock = acquireRunLock(config.lockFile, logger);
     browser = await BrowserSession.launch(config, logger, signal);
-    const cell = new CellPage(browser);
-    const levelUp = new LevelUpPage(browser);
+    const api = buildApiClient(config, browser);
+    const cell = new CellPage(browser, api);
+    const levelUp = new LevelUpPage(browser, api);
     const snapshot = await cell.open(brute);
     if (!snapshot.levelUpPending) {
       emit({ ok: false, error: 'no_level_up_pending', brute });

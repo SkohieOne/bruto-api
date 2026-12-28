@@ -1,4 +1,6 @@
 import { randomUUID } from 'node:crypto';
+import type { BrowserSession } from './browser.js';
+import type { MyBruteConfig } from './config.js';
 
 // ── Constantes de protocolo ────────────────────────────────────────────────
 
@@ -388,4 +390,30 @@ export class ApiClient {
       'PATCH',
     );
   }
+}
+
+// ── Factory (ban-evasion fase 1) ───────────────────────────────────────────
+
+/**
+ * Cliente de API ligado al mismo origen que el navegador y con credenciales
+ * por cookies del contexto Chromium: inyecta la cabecera Cookie en el fetch
+ * del ApiClient porque el renderer de Chromium no expone cookies al fetch
+ * (el propio navegador sí lo hace dentro de sus page.evaluate).
+ */
+export function buildApiClient(config: MyBruteConfig, browser: BrowserSession): ApiClient {
+  const origin = config.baseUrl;
+  return new ApiClient({
+    siteOrigin: origin,
+    fetchImpl: async (url, init) => {
+      const cookies = await browser.cookies(origin);
+      const host = new URL(origin).hostname.replace(/^[.]/, '');
+      const cookieHeader = cookies
+        .filter((cookie) => cookie.domain.replace(/^[.]/, '') === host)
+        .map((cookie) => `${cookie.name}=${cookie.value}`)
+        .join('; ');
+      const headers = new Headers(init?.headers);
+      if (cookieHeader && !headers.has('Cookie')) headers.set('Cookie', cookieHeader);
+      return fetch(url, { ...init, headers });
+    },
+  });
 }

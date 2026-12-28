@@ -6,7 +6,7 @@
 // y el resto del ciclo continúa con los demás brutos y el torneo.
 
 import path from 'node:path';
-import type { AppConfig, LevelUpStrategy } from './config.js';
+import type { AppConfig, LevelUpStrategy, MyBruteConfig } from './config.js';
 import { isDataStale } from './freshness.js';
 import { isWithinPreferredTournamentWindow, isWithinTimeWindow as isWithinGlobalTimeWindow } from './tournament-schedule.js';
 import {
@@ -46,6 +46,7 @@ import { decisionAudit, scoreLevelUpChoices, type SmartAuditFields } from './lev
 import { detectRankReset } from './ranks.js';
 import { DAILY_TOURNAMENT_ROUNDS, parseTournamentHistoryText, parseTournamentRows, type TournamentResultRecord } from './tournaments.js';
 import { ArenaPage, chooseOpponent, type FightConfirmation } from './pages/arena.js';
+import { ApiClient, buildApiClient } from './api-client.js';
 import { AuthFlow } from './pages/auth.js';
 import { CellPage, type CellSnapshot } from './pages/cell.js';
 import { CreationPage } from './pages/create.js';
@@ -243,6 +244,7 @@ function newBruteDetail(brute: string): BruteRunSummary {
 export class MyBruteBot {
   private phase: Phase = 'init';
   private browser: BrowserSession | null = null;
+  private apiClient: ApiClient | null = null;
   private authFlow: AuthFlow | null = null;
   private hallPage: HallPage | null = null;
   private cellPage: CellPage | null = null;
@@ -312,11 +314,12 @@ export class MyBruteBot {
       this.browser = browser;
       this.authFlow = new AuthFlow(browser, this.deps.notifier);
       this.hallPage = new HallPage(browser);
-      this.cellPage = new CellPage(browser);
-      this.levelUpPage = new LevelUpPage(browser);
-      this.arenaPage = new ArenaPage(browser);
-      this.creationPage = new CreationPage(browser);
-      this.fightPage = new FightPage(browser);
+      this.apiClient = this.buildApiClient(config, browser);
+      this.cellPage = new CellPage(browser, this.apiClient);
+      this.levelUpPage = new LevelUpPage(browser, this.apiClient);
+      this.arenaPage = new ArenaPage(browser, this.apiClient);
+      this.creationPage = new CreationPage(browser, this.apiClient);
+      this.fightPage = new FightPage(browser, this.apiClient);
       if (config.fightReplay.enabled) {
         this.replayStore = new FightStore({
           dir: config.fightReplay.dir,
@@ -418,6 +421,15 @@ export class MyBruteBot {
   private requireBrowser(): BrowserSession {
     if (!this.browser) throw new Error('La sesión de navegador no está inicializada.');
     return this.browser;
+  }
+
+  /**
+   * Cliente de API directo (ban-evasion fase 1): mismo origen que el navegador,
+   * credenciales por cookies del contexto Chromium y fetch propio que inyecta la
+   * cabecera Cookie (el Chromium no expone cookies al fetch del renderer).
+   */
+  private buildApiClient(config: MyBruteConfig, browser: BrowserSession): ApiClient {
+    return buildApiClient(config, browser);
   }
 
   private requirePages(): { cell: CellPage; arena: ArenaPage; hall: HallPage; levelUp: LevelUpPage } {

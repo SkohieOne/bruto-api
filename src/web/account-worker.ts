@@ -14,6 +14,7 @@ import {
   type SyncBruteResult,
 } from '../accounts.js';
 import { getGameDate } from '../bot.js';
+import { buildApiClient } from '../api-client.js';
 import { BrowserSession } from '../browser.js';
 import { loadConfig } from '../config.js';
 import { deriveCreationState } from '../creation.js';
@@ -126,7 +127,8 @@ async function main(): Promise<number> {
     await auth.ensureAuthenticated();
 
     const names = await new HallPage(browser).discoverBrutes();
-    const cell = new CellPage(browser);
+    const api = buildApiClient(config, browser);
+    const cell = new CellPage(browser, api);
     const store = new StateStore(config.stateFile, logger, false);
     store.load();
     const results: SyncBruteResult[] = [];
@@ -166,7 +168,7 @@ async function main(): Promise<number> {
     // Estado de creación: oro y coste del siguiente slot desde la portada (lectura pasiva).
     let creationView: Record<string, unknown> | null = null;
     try {
-      const creationPage = new CreationPage(browser);
+      const creationPage = new CreationPage(browser, api);
       await creationPage.openHome();
       const ui = await creationPage.readState();
       const derived = deriveCreationState({

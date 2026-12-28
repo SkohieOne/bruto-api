@@ -182,6 +182,15 @@ export class BrowserSession {
     }
   }
 
+  /**
+   * Cookies del contexto Chromium para el origen dado (ban-evasion fase 1:
+   * el ApiClient necesita el header Cookie para llamar a la API del sitio sin
+   * un navegador que re-signe las peticiones). Devuelve una copia, no una vista.
+   */
+  async cookies(origin: string): Promise<{ name: string; value: string; domain: string; path: string }[]> {
+    return this.context.cookies(origin);
+  }
+
   /** Retardo aleatorio configurable antes de acciones reales. En DRY_RUN no aplica. */
   async pace(reason: string): Promise<void> {
     throwIfAborted(this.signal);

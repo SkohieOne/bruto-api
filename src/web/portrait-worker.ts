@@ -5,6 +5,7 @@
 // Imprime SOLO JSON por stdout. Si falla, devuelve el motivo exacto y nunca inventa.
 
 import { errorMessage } from '../errors.js';
+import { buildApiClient } from '../api-client.js';
 import { Logger } from '../logger.js';
 import { CellPage } from '../pages/cell.js';
 import { captureBrutePortrait, portraitsDir, savePortrait } from '../portrait.js';
@@ -77,7 +78,8 @@ async function main(): Promise<number> {
   try {
     lock = acquireRunLock(config.lockFile, logger);
     browser = await BrowserSession.launch(config, logger, signal);
-    const cell = new CellPage(browser);
+    const api = buildApiClient(config, browser);
+    const cell = new CellPage(browser, api);
     const snapshot = await cell.open(brute);
 
     const capture = await captureBrutePortrait(browser.page, brute);

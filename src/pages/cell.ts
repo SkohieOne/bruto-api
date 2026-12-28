@@ -3,6 +3,7 @@
 
 import { z } from 'zod';
 import type { BrowserSession } from '../browser.js';
+import type { ApiClient } from '../api-client.js';
 import { ActionOutcomeUnknownError, AuthRequiredError, BotPauseError, UiTimeoutError } from '../errors.js';
 import { mapApiError, waitForApiResponse } from '../http.js';
 import {
@@ -90,7 +91,7 @@ const apiBuildSchema = z.object({
 });
 
 export class CellPage {
-  constructor(private readonly session: BrowserSession) {}
+  constructor(private readonly session: BrowserSession, readonly client: ApiClient) {}
 
   cellPath(brute: string): string {
     return `/${encodeURIComponent(brute)}/cell`;

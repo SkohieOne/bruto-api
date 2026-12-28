@@ -6,6 +6,7 @@
 
 import type { Locator } from 'playwright';
 import type { BrowserSession } from '../browser.js';
+import type { ApiClient } from '../api-client.js';
 import { classifyCreationRejection, type CreationAppearance, type CreationRejection } from '../creation.js';
 import { ActionOutcomeUnknownError, AuthRequiredError, BotPauseError, UiTimeoutError, errorMessage } from '../errors.js';
 import { isRecord, mapApiError, waitForApiResponse, type ApiResult } from '../http.js';
@@ -57,7 +58,7 @@ function parseCostText(text: string): number | null {
 }
 
 export class CreationPage {
-  constructor(private readonly session: BrowserSession) {}
+  constructor(private readonly session: BrowserSession, readonly client: ApiClient) {}
 
   private async goldButton(): Promise<Locator | null> {
     const button = this.session.page.locator(SELECTORS.create.goldButton.selector).first();

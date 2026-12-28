@@ -7,6 +7,7 @@
 import { randomInt } from 'node:crypto';
 import { z } from 'zod';
 import type { BrowserSession } from '../browser.js';
+import type { ApiClient } from '../api-client.js';
 import type { OpponentStrategy } from '../config.js';
 import { ActionOutcomeUnknownError, ActionRejectedError, AuthRequiredError, BotPauseError } from '../errors.js';
 import { isRecord, mapApiError, waitForApiResponse, type ApiResult } from '../http.js';
@@ -101,7 +102,7 @@ export function chooseOpponent(cards: readonly OpponentCard[], strategy: Opponen
 }
 
 export class ArenaPage {
-  constructor(private readonly session: BrowserSession) {}
+  constructor(private readonly session: BrowserSession, readonly client: ApiClient) {}
 
   /** Espera a que la Arena muestre oponentes o redirija a la celda si no quedan combates. */
   async waitReady(brute: string): Promise<ArenaReadyInfo> {

@@ -6,6 +6,7 @@
 
 import { z } from 'zod';
 import type { BrowserSession } from '../browser.js';
+import type { ApiClient } from '../api-client.js';
 import { ActionOutcomeUnknownError, BotPauseError, UiTimeoutError, errorMessage } from '../errors.js';
 import { isRecord, mapApiError, waitForApiResponse, type ApiResult } from '../http.js';
 import { detectUpgrade, inferChoiceType, normalizeChoiceType, parseHpMalusPct, type LevelUpChoice } from '../levelup.js';
@@ -86,7 +87,7 @@ function mergeChoices(domChoices: readonly DomChoice[], apiChoices: readonly Api
 }
 
 export class LevelUpPage {
-  constructor(private readonly session: BrowserSession) {}
+  constructor(private readonly session: BrowserSession, readonly client: ApiClient) {}
 
   private async readValidateButtons(): Promise<DomChoice[]> {
     const { page } = this.session;

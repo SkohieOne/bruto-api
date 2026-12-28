@@ -6,6 +6,7 @@
 // Imprime SOLO JSON por stdout.
 
 import { errorMessage, BotPauseError } from '../errors.js';
+import { buildApiClient } from '../api-client.js';
 import { Logger } from '../logger.js';
 import { CellPage } from '../pages/cell.js';
 import { detectRankReset } from '../ranks.js';
@@ -109,7 +110,8 @@ async function main(): Promise<number> {
     }
     lock = acquireRunLock(config.lockFile, logger);
     browser = await BrowserSession.launch(config, logger, signal);
-    const cell = new CellPage(browser);
+    const api = buildApiClient(config, browser);
+    const cell = new CellPage(browser, api);
     const snapshot = await cell.open(brute);
     const now = new Date();
     const today = now.toISOString().slice(0, 10);

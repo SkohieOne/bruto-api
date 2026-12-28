@@ -19,6 +19,7 @@ import {
   type SyncBruteResult,
 } from '../accounts.js';
 import { getGameDate } from '../bot.js';
+import { buildApiClient } from '../api-client.js';
 import { BrowserSession } from '../browser.js';
 import { loadConfig } from '../config.js';
 import { deriveCreationState, planNameAttempts, type CreationAppearance, type SlotPurchaseStrategy } from '../creation.js';
@@ -154,7 +155,8 @@ async function main(): Promise<number> {
 
     const hall = new HallPage(browser);
     const existing = await hall.discoverBrutes();
-    const creationPage = new CreationPage(browser);
+    const api = buildApiClient(config, browser);
+    const creationPage = new CreationPage(browser, api);
     await creationPage.openHome();
     const ui = await creationPage.readState();
     const store = new StateStore(config.stateFile, logger, false);
@@ -315,7 +317,7 @@ async function main(): Promise<number> {
     // panel lo muestre sin esperar al TTL de sincronizaci?n ni a un refresco manual.
     let refreshedBrute: Record<string, unknown> | null = null;
     try {
-      const cell = new CellPage(browser);
+      const cell = new CellPage(browser, api);
       const snapshot = await cell.open(createdName);
       const refreshedAt = new Date();
       const refreshedDate = getGameDate(refreshedAt, config.gameTimezone);
